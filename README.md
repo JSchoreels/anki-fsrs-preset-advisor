@@ -8,34 +8,34 @@ It is intended for users who maintain several decks or subdecks and want help de
 
 ## What it does
 
-The add-on adds several actions to Anki's `Tools` menu:
+The add-on adds a `Tools` -> `FSRS Preset Advisor` submenu with these actions:
 
-- `FSRS Preset Proximity`
+- `Preset Proximity`
   - Compares the FSRS parameters already saved on your existing presets.
   - Shows pairwise distances between presets.
   - Marks presets whose parameters are close enough to be considered similar.
 
-- `FSRS Deck Proximity (Computed)`
+- `Deck Proximity (Computed)`
   - Computes FSRS parameters per deck scope, then compares decks by those computed parameters.
   - Defaults to leaf decks only.
   - Can optionally include middle and root decks.
   - Opens a grouping editor where you can compare current preset assignments with recommended similarity groups.
 
-- `FSRS Mergeability (Evaluate)`
+- `Mergeability (Evaluate)`
   - Computes deck parameters and evaluates whether decks can share parameters using log loss comparisons.
   - Shows current preset groups, Mahalanobis-distance groups, and log-loss-based groups side by side.
   - Lets you apply one of the suggested splits to new or reused advisor presets.
 
-- `FSRS Split Deck by First Review`
+- `Split Deck by First Review`
   - Splits cards from a selected deck into `Again`, `Hard`, `Good`, and `Easy` target decks based on the card's first review rating.
   - Creates or reuses matching advisor presets for those target decks.
   - Leaves cards without a first review, or with an unexpected first rating, unchanged.
 
-- `FSRS Merge Back First Review Split`
+- `Merge Back First Review Split`
   - Moves cards from the `Again`, `Hard`, `Good`, and `Easy` split decks back into the selected base deck.
   - Deletes empty split decks when possible.
 
-- `FSRS Cleanup Empty Advisor Presets`
+- `Cleanup Empty Advisor Presets`
   - Finds presets created by this add-on that are no longer assigned to any deck.
   - Asks for confirmation before deleting them.
 
