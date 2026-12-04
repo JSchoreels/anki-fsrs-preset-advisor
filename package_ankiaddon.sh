@@ -24,6 +24,8 @@ cp "$ROOT_DIR/manifest.json" "$STAGE_DIR/"
 rsync -a \
   --exclude '__pycache__/' \
   --exclude '*.pyc' \
+  --exclude '*.log' \
+  --exclude '.DS_Store' \
   "$ROOT_DIR/fsrs_merge_advisor/" "$STAGE_DIR/fsrs_merge_advisor/"
 
 (
