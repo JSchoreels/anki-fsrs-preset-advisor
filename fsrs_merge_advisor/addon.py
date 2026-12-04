@@ -3242,26 +3242,28 @@ def _show_mergeability_evaluation() -> None:
 
 
 def init_addon() -> None:
-    preset_action = QAction(_ACTION_LABEL, mw)
+    menu = mw.form.menuTools.addMenu("FSRS Preset Advisor")
+
+    preset_action = QAction(_ACTION_LABEL.removeprefix("FSRS "), mw)
     preset_action.triggered.connect(_show_preset_results)
-    mw.form.menuTools.addAction(preset_action)
+    menu.addAction(preset_action)
 
-    deck_action = QAction(_DECK_ACTION_LABEL, mw)
+    deck_action = QAction(_DECK_ACTION_LABEL.removeprefix("FSRS "), mw)
     deck_action.triggered.connect(_show_deck_computed_results)
-    mw.form.menuTools.addAction(deck_action)
+    menu.addAction(deck_action)
 
-    first_review_split_action = QAction(_FIRST_REVIEW_SPLIT_LABEL, mw)
+    first_review_split_action = QAction(_FIRST_REVIEW_SPLIT_LABEL.removeprefix("FSRS "), mw)
     first_review_split_action.triggered.connect(_split_deck_by_first_review)
-    mw.form.menuTools.addAction(first_review_split_action)
+    menu.addAction(first_review_split_action)
 
-    first_review_unsplit_action = QAction(_FIRST_REVIEW_UNSPLIT_LABEL, mw)
+    first_review_unsplit_action = QAction(_FIRST_REVIEW_UNSPLIT_LABEL.removeprefix("FSRS "), mw)
     first_review_unsplit_action.triggered.connect(_merge_back_first_review_split)
-    mw.form.menuTools.addAction(first_review_unsplit_action)
+    menu.addAction(first_review_unsplit_action)
 
-    cleanup_presets_action = QAction(_CLEAN_EMPTY_PRESETS_LABEL, mw)
+    cleanup_presets_action = QAction(_CLEAN_EMPTY_PRESETS_LABEL.removeprefix("FSRS "), mw)
     cleanup_presets_action.triggered.connect(_cleanup_empty_advisor_presets)
-    mw.form.menuTools.addAction(cleanup_presets_action)
+    menu.addAction(cleanup_presets_action)
 
-    evaluate_action = QAction(_EVALUATE_MERGEABILITY_LABEL, mw)
+    evaluate_action = QAction(_EVALUATE_MERGEABILITY_LABEL.removeprefix("FSRS "), mw)
     evaluate_action.triggered.connect(_show_mergeability_evaluation)
-    mw.form.menuTools.addAction(evaluate_action)
+    menu.addAction(evaluate_action)
